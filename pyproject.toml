@@ -1,1 +1,11 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
 
+[project]
+name = "topological-seam-engine"
+version = "0.3.0"
+description = "3+1 Conserved Barycentric Seam Engine & Quantum-Classical Topological Discovery Bridge"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23.0"]
