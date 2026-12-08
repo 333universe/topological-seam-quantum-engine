@@ -19,6 +19,8 @@ A unified **neuro-topological discovery engine** and **model-free quantum hardwa
 | **4. Multi-Domain Scale Test** | 250 Documents -> 814 `DualNodes` | **424.0 docs/sec** ingestion throughput, **41.21 ms** combined analogy + H2 void query speed, and **0.996** cross-domain match between 9Q QPU telemetry and distributed code backpressure. |
 | **5. Bidirectional Bridge Loop** | `SeamQuantumBridge` (`H2_VOID_GOVERNANCE`) | Reduced classical void asymmetry by **87.3%** (`0.1500` -> `0.0191`) with verified physical Seam coupling (`O_eff = 0.0890`). |
 
+| **6. Tier 2 Meta-Coherence (`MetaPatternEngine` + `SeamCoherenceStabilizer`)** | `ibm_kingston` (9Q Ring, `qc.if_test`, Job `dcc93g0290vc7394v4t0`) | **+75.36% target W-state fidelity gain** (`0.4561` -> `0.7998`), **64.74% `Meta-λ` divergence reduction** (`0.2303` -> `0.0812`), and **35.9% T₁ ground-state decay reduction** (`0.1553` -> `0.0996`). |
+
 ## Quickstart
 ```bash
 pip install -e .

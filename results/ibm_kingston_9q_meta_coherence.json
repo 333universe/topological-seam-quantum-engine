@@ -1,0 +1,31 @@
+{
+  "backend": "ibm_kingston",
+  "job_id": "dcc93g0290vc7394v4t0",
+  "steps": 3,
+  "drift_rad": 0.42,
+  "shots": 1024,
+  "ctrl": {
+    "mean_w_fidelity": 0.6429,
+    "target_triad_w_fidelity": 0.4561,
+    "mean_t1_decay": 0.1553,
+    "mean_t2_imbalance": 0.0424,
+    "meta_lambda": 0.2303,
+    "meta_h2_tension": 0.4722,
+    "meta_seam_O": 0.0001,
+    "defect_class": "H2_META_VOID_D2"
+  },
+  "uce": {
+    "mean_w_fidelity": 0.8151,
+    "target_triad_w_fidelity": 0.7998,
+    "mean_t1_decay": 0.0996,
+    "mean_t2_imbalance": 0.0385,
+    "meta_lambda": 0.0812,
+    "meta_h2_tension": 0.2556,
+    "meta_seam_O": 0.0013,
+    "defect_class": "H2_META_VOID_D2"
+  },
+  "summary": {
+    "target_triad_w_fidelity_gain_pct": 75.36,
+    "meta_lambda_reduction_pct": 64.74
+  }
+}
