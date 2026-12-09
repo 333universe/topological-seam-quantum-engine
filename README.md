@@ -30,3 +30,9 @@ pip install -e .
 python main.py
 python quantum/run_9q_coupled_lattice.py
 ```
+
+## Independent Verification & Scientific Audit
+Anyone cloning this repository can independently verify all `E + B + C + O = 1.0000` conservation invariants, Tier 2 `MetaPatternEngine` renormalization laws, live Qiskit-Aer `T₁/T₂` thermal relaxation sweeps, and saved `ibm_kingston` Heron hardware logs (`dcca4nko4aoc73ffjk10` and `dcca7mntgevs73f0dtlg`) in one command:
+```bash
+python -m unittest discover -s tests -v
+```
