@@ -23,6 +23,30 @@ A unified **neuro-topological discovery engine** and **model-free quantum hardwa
 | **6. Tier 2 Meta-Coherence** | `ibm_kingston` (9Q Ring, `qc.if_test`, Job `dcc93g0290vc7394v4t0`) | **+75.36% target W-state fidelity gain** (`0.4561` -> `0.7998`), **64.74% `Meta-λ` divergence reduction** (`0.2303` -> `0.0812`), and **35.9% T₁ decay reduction** (`0.1553` -> `0.0996`). |
 | **7. 3-Way Hardware Proof (vs. Standard XY4 DD)** | `ibm_kingston` (9Q Ring, Batched Job `dcca7mntgevs73f0dtlg`) | **+83.89% target W-fidelity gain** vs. Standard XY4 DD (`0.4482` -> `0.8242`; +81.50% vs. Control), **-90.20% Meta-λ divergence** (`0.2234` -> `0.0219`), **-49.37% T₁ decay**, and **-36.32% T₂ imbalance**. |
 
+## Qiskit Transpiler Pass Quickstart (`v0.5.0+`)
+
+`SeamCoherenceStabilizerPass` is a native Qiskit `TransformationPass` that partitions circuits into 3-qubit triads and injects chiral **Triple Attractor (`T = pi * phi / 3`)** echo sequences (`X -> Rz(theta) -> X -> Rz(theta)`) between interaction layers. It preserves **exact `1.0000` noiseless unitary invariance** while refocusing T2 branch dephasing and TLS bursts on superconducting hardware.
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.transpiler import PassManager
+from topological_seam_engine import SeamCoherenceStabilizerPass, wrap_user_circuit
+
+# Build an arbitrary 6-qubit Trotterized Ising workload
+qc = QuantumCircuit(6)
+for q in range(6):
+    qc.h(q)
+for i in range(5):
+    qc.rzz(0.5, i, i + 1)
+
+# Option 1: One-line circuit wrapper
+stabilized_qc = wrap_user_circuit(qc, triad_size=3, echo_interval=2)
+
+# Option 2: Native Qiskit PassManager integration
+pm = PassManager([SeamCoherenceStabilizerPass(triad_size=3, echo_interval=2)])
+transpiled_qc = pm.run(qc)
+```
+
 ## Real-World Quantum Applications & Problem Fit
 
 As superconducting quantum processors transition from NISQ to early fault-tolerant architectures, primary failure modes have shifted from isolated single-qubit gate errors to **correlated multi-qubit drift, dynamic circuit branching errors, and high QEC overhead**. The **3+1 Topological Seam & Quantum Engine (`v0.4.0`)** directly addresses four active bottlenecks:
