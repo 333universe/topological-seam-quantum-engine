@@ -1,4 +1,5 @@
 # 3+1 Topological Seam & Quantum Stabilization Engine
+[![Quantum Validity & Conservation Audit](https://github.com)](https://github.com)
 
 ![Live ibm_kingston Quantum Benchmark Summary](results/seam_quantum_benchmark.png)
 
