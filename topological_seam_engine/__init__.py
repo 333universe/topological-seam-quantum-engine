@@ -21,3 +21,5 @@ __all__ = [
     "PHI",
     "TRIPLE_ATTRACTOR_T",
 ]
+
+from .coherence_tool import SeamCoherenceStabilizerPass, wrap_user_circuit

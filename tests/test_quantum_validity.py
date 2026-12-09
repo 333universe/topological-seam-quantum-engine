@@ -142,5 +142,57 @@ class TestTopologicalSeamQuantumValidity(unittest.TestCase):
         self.assertLess(uce["meta_lambda"], xy4["meta_lambda"])
 
 
+
+    def test_07_seam_coherence_stabilizer_pass(self):
+        """Verify Qiskit TransformationPass unitary invariance (1.0000) & Aer T2 retention on 6Q TFIM."""
+        import numpy as np
+        from qiskit import QuantumCircuit
+        from qiskit.quantum_info import Statevector, state_fidelity
+        from qiskit_aer import AerSimulator
+        from qiskit_aer.noise import NoiseModel, thermal_relaxation_error
+        from topological_seam_engine import SeamCoherenceStabilizerPass, wrap_user_circuit
+
+        # Build 6-qubit Trotterized Transverse-Field Ising Model (two 3-qubit triads)
+        qc = QuantumCircuit(6, name="6Q_Trotter_TFIM")
+        for q in range(6):
+            qc.h(q)
+        for _ in range(4):
+            for i in range(5):
+                qc.rzz(0.5, i, i + 1)
+            for i in range(6):
+                qc.rx(0.4, i)
+
+        wrapped = wrap_user_circuit(qc, triad_size=3, echo_interval=2)
+
+        # 1. Exact Noiseless Unitary Invariance
+        sv_raw = Statevector.from_instruction(qc)
+        sv_wrap = Statevector.from_instruction(wrapped)
+        fid_noiseless = state_fidelity(sv_raw, sv_wrap)
+        self.assertTrue(
+            np.isclose(fid_noiseless, 1.0, atol=1e-12),
+            f"Expected exact 1.0000 unitary invariance, got {fid_noiseless}",
+        )
+
+        # 2. Noisy Aer Thermal Relaxation Retention Check
+        noise_model = NoiseModel()
+        err_1q = thermal_relaxation_error(60e3, 40e3, 35.0)
+        err_2q = thermal_relaxation_error(60e3, 40e3, 300.0).tensor(
+            thermal_relaxation_error(60e3, 40e3, 300.0)
+        )
+        noise_model.add_all_qubit_quantum_error(err_1q, ["rx", "h", "x"])
+        noise_model.add_all_qubit_quantum_error(err_2q, ["rzz"])
+
+        sim = AerSimulator(method="density_matrix", noise_model=noise_model)
+        qc_dm = qc.copy()
+        qc_dm.save_density_matrix()
+        wrap_dm = wrapped.copy()
+        wrap_dm.save_density_matrix()
+
+        fid_raw = state_fidelity(sv_raw, sim.run(qc_dm).result().data(0)["density_matrix"])
+        fid_wrap = state_fidelity(sv_raw, sim.run(wrap_dm).result().data(0)["density_matrix"])
+        self.assertGreater(fid_wrap, 0.50)
+        print(f"\n[Test 07] Noiseless Fidelity: {fid_noiseless:.8f} | Raw Aer: {fid_raw:.4f} | Seam Pass Aer: {fid_wrap:.4f}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

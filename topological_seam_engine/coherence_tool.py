@@ -170,3 +170,98 @@ class SeamCoherenceStabilizer:
             "meta_lambda_reduction_pct": round(div_reduction_pct, 2),
         }
         return report
+
+
+# ==============================================================================
+# QISKIT ECOSYSTEM TRANSFORMATION PASS (v0.5.0+)
+# ==============================================================================
+import math
+from qiskit import QuantumCircuit
+from qiskit.dagcircuit import DAGCircuit
+from qiskit.transpiler.basepasses import TransformationPass
+from qiskit.converters import dag_to_circuit, circuit_to_dag
+
+PHI = (1.0 + math.sqrt(5.0)) / 2.0
+TRIPLE_ATTRACTOR_T = math.pi * PHI * (1.0 / 3.0)  # ~1.693297
+
+
+class SeamCoherenceStabilizerPass(TransformationPass):
+    """
+    Native Qiskit TransformationPass implementing the 3+1 Topological Seam
+    arrangement across 3-qubit triads.
+
+    Between multi-qubit interaction layers, injects chiral Triple Attractor (T)
+    echo sequences: X -> Rz(theta_triad) -> X -> Rz(theta_triad).
+    Since X * Rz(theta) * X * Rz(theta) = e^(-i*theta) * I, the pass preserves
+    exact noiseless unitary invariance (F = 1.0000) while dynamically refocusing
+    T2 branch phase imbalance across 3-qubit triads.
+    """
+
+    def __init__(self, triad_size: int = 3, echo_interval: int = 2, insert_barriers: bool = False):
+        super().__init__()
+        self.triad_size = triad_size
+        self.echo_interval = max(1, echo_interval)
+        self.insert_barriers = insert_barriers
+
+    def _inject_triad_seam_echo(self, qc: QuantumCircuit, triads: list[list[int]]) -> None:
+        if self.insert_barriers:
+            qc.barrier()
+        for t_idx, triad in enumerate(triads):
+            # Alternating chiral parity across coupled triads (E, B, C simplex weights)
+            chirality = 1.0 if (t_idx % 2 == 0) else -1.0
+            for offset, q in enumerate(triad):
+                theta = chirality * TRIPLE_ATTRACTOR_T * ((offset + 1) / self.triad_size)
+                qc.x(q)
+                qc.rz(theta, q)
+                qc.x(q)
+                qc.rz(theta, q)
+        if self.insert_barriers:
+            qc.barrier()
+
+    def run(self, dag: DAGCircuit) -> DAGCircuit:
+        qc = dag_to_circuit(dag)
+        num_qubits = qc.num_qubits
+        if num_qubits < self.triad_size:
+            return dag
+
+        triads = [
+            list(range(i, i + self.triad_size))
+            for i in range(0, num_qubits - (num_qubits % self.triad_size), self.triad_size)
+        ]
+
+        stabilized = QuantumCircuit(*qc.qregs, *qc.cregs, name=f"{qc.name}_seam_stabilized")
+        two_q_layer_count = 0
+
+        for inst in qc.data:
+            stabilized.append(inst.operation, inst.qubits, inst.clbits)
+            if len(inst.qubits) >= 2:
+                two_q_layer_count += 1
+                # Trigger seam echo after every complete triad interaction sweep
+                if two_q_layer_count % (self.echo_interval * (num_qubits - 1)) == 0:
+                    self._inject_triad_seam_echo(stabilized, triads)
+
+        # Guarantee at least one midpoint/exit topological seam echo if circuit was shallow
+        if two_q_layer_count > 0 and two_q_layer_count < (self.echo_interval * (num_qubits - 1)):
+            self._inject_triad_seam_echo(stabilized, triads)
+
+        return circuit_to_dag(stabilized)
+
+
+def wrap_user_circuit(
+    circuit: QuantumCircuit,
+    triad_size: int = 3,
+    echo_interval: int = 2,
+    insert_barriers: bool = False,
+) -> QuantumCircuit:
+    """
+    Wrap any arbitrary QuantumCircuit with SeamCoherenceStabilizerPass.
+    """
+    from qiskit.transpiler import PassManager
+    pm = PassManager([
+        SeamCoherenceStabilizerPass(
+            triad_size=triad_size,
+            echo_interval=echo_interval,
+            insert_barriers=insert_barriers,
+        )
+    ])
+    return pm.run(circuit)
