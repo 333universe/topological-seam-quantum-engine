@@ -23,6 +23,16 @@ A unified **neuro-topological discovery engine** and **model-free quantum hardwa
 | **6. Tier 2 Meta-Coherence** | `ibm_kingston` (9Q Ring, `qc.if_test`, Job `dcc93g0290vc7394v4t0`) | **+75.36% target W-state fidelity gain** (`0.4561` -> `0.7998`), **64.74% `Meta-λ` divergence reduction** (`0.2303` -> `0.0812`), and **35.9% T₁ decay reduction** (`0.1553` -> `0.0996`). |
 | **7. 3-Way Hardware Proof (vs. Standard XY4 DD)** | `ibm_kingston` (9Q Ring, Batched Job `dcca7mntgevs73f0dtlg`) | **+83.89% target W-fidelity gain** vs. Standard XY4 DD (`0.4482` -> `0.8242`; +81.50% vs. Control), **-90.20% Meta-λ divergence** (`0.2234` -> `0.0219`), **-49.37% T₁ decay**, and **-36.32% T₂ imbalance**. |
 
+## Real-World Quantum Applications & Problem Fit
+
+As superconducting quantum processors transition from NISQ to early fault-tolerant architectures, primary failure modes have shifted from isolated single-qubit gate errors to **correlated multi-qubit drift, dynamic circuit branching errors, and high QEC overhead**. The **3+1 Topological Seam & Quantum Engine (`v0.4.0`)** directly addresses four active bottlenecks:
+
+1. **Correlated TLS Noise & Asymmetric Sub-Lattice Drift:** Microscopic two-level system (TLS) defects on heavy-hex processors cause localized coherence drops that blind pulse sequences (`XY4` / `CPMG`) fail to balance. Tier 2 `MetaPatternEngine` (`scale_depth=2+`) isolates high-divergence triads and restores ring-wide phase equilibrium, outperforming standard **XY4 Dynamical Decoupling** on live `ibm_kingston` silicon by **+83.89% in target W-state fidelity** (`0.4482` → `0.8242`) and reducing inter-triad `Meta-λ` divergence by **90.20%** (*Benchmark 7, Job `dcca7mntgevs73f0dtlg`*).
+2. **Dynamic Circuit Latency & Mid-Circuit Branching Errors:** Sub-microsecond `qc.if_test` feed-forward loops risk readout-induced branching errors and spectator dephasing. Pairing `qc.if_test` parity checks with Triple Attractor (`T ≈ 1.6933`) phase-locking reduced primary `E` error by **98.8%** (*Benchmark 3*) and cut physical `T₁` ground-state decay by **49.37%** (`0.1582` → `0.0801`) and `T₂` branch imbalance by **36.32%** on `ibm_kingston` (*Benchmark 7*).
+3. **Low-Overhead Coherence Extension Before Full Fault Tolerance:** Full surface-code QEC requires heavy ancilla overhead, while post-processing error mitigation (ZNE/PEC) incurs exponential shot costs. `SeamCoherenceStabilizer` provides a **model-free, real-time geometric stabilizer** using 3-qubit W-state triads and a single syndrome bit per triad to extend effective coherence (`T_eff`) without exponential sampling overhead (*Benchmarks 1, 2, 6 & 7*).
+4. **Real-Time Calibration Drift & Quantum-HPC Telemetry Routing:** Hybrid QPU-HPC workflows require lightweight classical health monitoring without destructive full-state tomography. `QuantumClassicalBridge` and `UnifiedTopologicalSearch` (`424.0 docs/sec`, `41.21 ms` query latency) map sparse parity counts into conserved `(E, B, C, O)` signatures to flag `H1` loops and `H2` voids before QPU runtime is wasted (*Benchmarks 4 & 5*).
+5.
+
 ## Quickstart
 
 ```bash
