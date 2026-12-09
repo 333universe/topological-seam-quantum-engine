@@ -1,0 +1,48 @@
+{
+  "backend": "ibm_kingston",
+  "job_id": "dcca7mntgevs73f0dtlg",
+  "steps": 3,
+  "drift_rad": 0.42,
+  "shots": 1024,
+  "arms": {
+    "ctrl": {
+      "label": "1. Unprotected Control",
+      "target_w_fidelity": 0.4541,
+      "ring_mean_w_fidelity": 0.6227,
+      "mean_t1_decay": 0.1507,
+      "mean_t2_imbalance": 0.0415,
+      "meta_lambda": 0.2123,
+      "meta_h2_tension": 0.4035,
+      "meta_seam_O": 0.0001,
+      "defect_class": "H2_META_VOID_D2"
+    },
+    "xy4": {
+      "label": "2. Standard XY4 DD",
+      "target_w_fidelity": 0.4482,
+      "ring_mean_w_fidelity": 0.6211,
+      "mean_t1_decay": 0.1582,
+      "mean_t2_imbalance": 0.0457,
+      "meta_lambda": 0.2234,
+      "meta_h2_tension": 0.4054,
+      "meta_seam_O": 0.0001,
+      "defect_class": "H2_META_VOID_D2"
+    },
+    "uce": {
+      "label": "3. 3+1 Meta-Seam (UCE)",
+      "target_w_fidelity": 0.8242,
+      "ring_mean_w_fidelity": 0.8441,
+      "mean_t1_decay": 0.0801,
+      "mean_t2_imbalance": 0.0291,
+      "meta_lambda": 0.0219,
+      "meta_h2_tension": 0.5232,
+      "meta_seam_O": 0.0016,
+      "defect_class": "H2_META_VOID_D2"
+    }
+  },
+  "summary": {
+    "uce_vs_ctrl_target_fidelity_pct": 81.5,
+    "uce_vs_xy4_target_fidelity_pct": 83.89,
+    "uce_vs_ctrl_meta_lambda_reduction_pct": 89.68,
+    "uce_vs_xy4_meta_lambda_reduction_pct": 90.2
+  }
+}
