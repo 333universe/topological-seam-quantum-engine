@@ -64,10 +64,7 @@ pip install -e .
 python main.py
 python quantum/run_9q_coupled_lattice.py
 ```
-New Live ibm_kingston Hardware Benchmarks (December 2026)
 
-
-8. 9-Bus Heavy-Hex Energy Grid QAOA (dcfcatdorb1c738v1m90)
 
 ## Independent Verification & Scientific Audit
 Anyone cloning this repository can independently verify all `E + B + C + O = 1.0000` conservation invariants, Tier 2 `MetaPatternEngine` renormalization laws, live Qiskit-Aer `T₁/T₂` thermal relaxation sweeps, and saved `ibm_kingston` Heron hardware logs (`dcca4nko4aoc73ffjk10` and `dcca7mntgevs73f0dtlg`) in one command:
