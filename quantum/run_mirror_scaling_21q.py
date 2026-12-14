@@ -1,5 +1,3 @@
-
-%%writefile quantum/run_mirror_scaling_21q.py
 #!/usr/bin/env python3
 # 21-Qubit (7-Triad) Corner-to-Corner Heavy-Hex Mirror Benchmarking Sweep on ibm_kingston
 # Compares Unmitigated vs. XY4 Dynamical Decoupling vs. Seam-Stabilized across depths d = 4, 8, 12.
@@ -11,7 +9,7 @@ import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict
 
 import numpy as np
 from qiskit import QuantumCircuit, transpile
@@ -40,14 +38,12 @@ def build_mirror_circuit(num_layers: int, seed: int) -> QuantumCircuit:
     forward = QuantumCircuit(NUM_QUBITS)
 
     for layer in range(half):
-        # Random local SU(2) dressing
         for q in range(NUM_QUBITS):
             theta = float(rng.uniform(0.2, 1.3))
             phi = float(rng.uniform(0.0, 2.0 * math.pi))
             forward.rz(phi, q)
             forward.rx(theta, q)
 
-        # Even/odd alternating chain CZ/RZZ entangling bonds (heavy-hex native)
         start = layer % 2
         for q in range(start, NUM_QUBITS - 1, 2):
             angle = float(rng.uniform(0.3, 0.9))
@@ -86,7 +82,6 @@ def analyze_mirror_counts(counts: Dict[str, int]) -> Dict[str, float]:
 
     mean_triad_fid = float(np.mean(triad_survival))
     meta_lambda = float(np.std(triad_survival))
-    # Standard mirror polarization: (P(0^n) - 2^-n) / (1 - 2^-n)
     floor = 2.0 ** (-NUM_QUBITS)
     polarization = max(0.0, (exact_zero_prob - floor) / (1.0 - floor))
 
@@ -117,7 +112,6 @@ def main() -> None:
     backend = service.backend("ibm_kingston")
     target = backend.target
 
-    # Build basis-native XY4 sequence
     seq_qc = QuantumCircuit(1)
     for g in (XGate(), YGate(), XGate(), YGate()):
         seq_qc.append(g, [0])
@@ -164,6 +158,7 @@ def main() -> None:
                     half_fwd.x(q)
                     half_fwd.rz(-TRIPLE_ATTRACTOR_T, q)
                 half_fwd.barrier()
+
         seam_logical = QuantumCircuit(NUM_QUBITS, name=f"mirror_21q_d{depth}_seam")
         seam_logical.compose(half_fwd, inplace=True)
         seam_logical.compose(half_fwd.inverse(), inplace=True)
@@ -207,7 +202,8 @@ def main() -> None:
             "circuit_depth": meta["circuit_depth"],
             "compile_ms": meta["compile_ms"],
         }
-        scaling_table[f"d_{meta["depth"]}"][meta["arm"]] = metrics
+        depth_key = f"d_{meta['depth']}"
+        scaling_table[depth_key][meta["arm"]] = metrics
 
     payload = {
         "benchmark": "21Q_7Triad_CornerToCorner_Mirror_Scaling",
@@ -228,11 +224,15 @@ def main() -> None:
     print("\n=== 21-QUBIT MIRROR SCALING COMPLETE ===")
     for d in MIRROR_DEPTHS:
         row = scaling_table[f"d_{d}"]
+        raw_fid = row["raw"]["exact_21q_mirror_fidelity"]
+        xy4_fid = row["xy4_dd"]["exact_21q_mirror_fidelity"]
+        seam_fid = row["seam_stabilized"]["exact_21q_mirror_fidelity"]
+        seam_ml = row["seam_stabilized"]["meta_lambda_divergence"]
         print(
-            f"Depth {d:2d} | Raw: {row["raw"]["exact_21q_mirror_fidelity"]:.4f} | "
-            f"XY4: {row["xy4_dd"]["exact_21q_mirror_fidelity"]:.4f} | "
-            f"Seam: {row["seam_stabilized"]["exact_21q_mirror_fidelity"]:.4f} "
-            f"(Meta-\u03bb Seam: {row["seam_stabilized"]["meta_lambda_divergence"]:.4f})"
+            f"Depth {d:2d} | Raw: {raw_fid:.4f} | "
+            f"XY4: {xy4_fid:.4f} | "
+            f"Seam: {seam_fid:.4f} "
+            f"(Meta-lambda Seam: {seam_ml:.4f})"
         )
     print(f"Saved results to: {out_path}")
 
