@@ -64,7 +64,15 @@ pip install -e .
 python main.py
 python quantum/run_9q_coupled_lattice.py
 ```
+stabilized_qc = PassManager([SeamCoherenceStabilizerPass(triad_size=3)]).run(routed_qc)
+Use code with caution.
 
+Archived Hardware Logs (results/)
+
+All benchmark scripts and raw ibm_kingston JSON logs are included for independent verification:
+• results/nsf_quantumx_energy_heavyhex.json — Heavy-hex 9-bus Energy QAOA (dcfcatdorb1c738v1m90)
+• results/nsf_quantumx_energy_benchmark.json — Frustrated-loop 9-bus Energy QAOA (dcfc6cd97ukc738tmoqg)
+• results/15q_golden_ratio_ablation.json — 15-qubit 5-triad chiral phase ablation (dcfcggl97ukc738tn44g)
 
 ## Independent Verification & Scientific Audit
 Anyone cloning this repository can independently verify all `E + B + C + O = 1.0000` conservation invariants, Tier 2 `MetaPatternEngine` renormalization laws, live Qiskit-Aer `T₁/T₂` thermal relaxation sweeps, and saved `ibm_kingston` Heron hardware logs (`dcca4nko4aoc73ffjk10` and `dcca7mntgevs73f0dtlg`) in one command:
