@@ -1,4 +1,3 @@
-%%writefile quantum/run_27q_mcm_spectator_sweep.py
 #!/usr/bin/env python3
 """
 27-Qubit (9-Triad) Layout-Pinned Dynamic Circuit MCM Spectator & Drift Benchmark on ibm_kingston.
