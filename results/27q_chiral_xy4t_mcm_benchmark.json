@@ -1,0 +1,252 @@
+{
+  "benchmark": "27Q_9Triad_Chiral_XY4T_MCM_Spectator_Sweep",
+  "timestamp_utc": "2026-12-16T12:14:43.139590+00:00",
+  "backend": "ibm_kingston",
+  "runtime_job_id": "dch818g51mas73dimlbg",
+  "num_qubits": 27,
+  "num_syndrome_qubits": 3,
+  "num_data_qubits": 24,
+  "num_data_triads": 8,
+  "pinned_physical_layout": [
+    95,
+    94,
+    93,
+    79,
+    73,
+    74,
+    75,
+    59,
+    55,
+    54,
+    53,
+    52,
+    51,
+    58,
+    71,
+    70,
+    69,
+    78,
+    89,
+    90,
+    91,
+    98,
+    111,
+    110,
+    109,
+    108,
+    107
+  ],
+  "mcm_window_dt": 128,
+  "mcm_cycles_list": [
+    1,
+    2,
+    3
+  ],
+  "shots_per_circuit": 4096,
+  "results": {
+    "cycles_1": {
+      "raw_mcm": {
+        "exact_24q_spectator_fidelity": 0.118652,
+        "spectator_polarization": 0.118652,
+        "mean_8triad_survival": 0.788116,
+        "mean_hamming_error": 1.9355,
+        "meta_lambda_divergence": 0.184263,
+        "syndrome_reset_fidelity": 0.917725,
+        "active_feedforward_trigger_rate": 0.494629,
+        "simplex": {
+          "E": 0.770787,
+          "B": 0.180212,
+          "C": 0.048901,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 95,
+          "total_gates": 874,
+          "circuit_depth": 68,
+          "compile_ms": 15.89
+        }
+      },
+      "xy4_dd_mcm": {
+        "exact_24q_spectator_fidelity": 0.182861,
+        "spectator_polarization": 0.182861,
+        "mean_8triad_survival": 0.808868,
+        "mean_hamming_error": 1.7461,
+        "meta_lambda_divergence": 0.127727,
+        "syndrome_reset_fidelity": 0.931885,
+        "active_feedforward_trigger_rate": 0.496094,
+        "simplex": {
+          "E": 0.808788,
+          "B": 0.127715,
+          "C": 0.063398,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 95,
+          "total_gates": 1354,
+          "circuit_depth": 78,
+          "compile_ms": 21.11
+        }
+      },
+      "chiral_xy4t_mcm": {
+        "exact_24q_spectator_fidelity": 0.145264,
+        "spectator_polarization": 0.145264,
+        "mean_8triad_survival": 0.789337,
+        "mean_hamming_error": 1.9548,
+        "meta_lambda_divergence": 0.134306,
+        "syndrome_reset_fidelity": 0.927002,
+        "active_feedforward_trigger_rate": 0.49585,
+        "simplex": {
+          "E": 0.789258,
+          "B": 0.134293,
+          "C": 0.076349,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 95,
+          "total_gates": 1450,
+          "circuit_depth": 81,
+          "compile_ms": 21.77
+        }
+      }
+    },
+    "cycles_2": {
+      "raw_mcm": {
+        "exact_24q_spectator_fidelity": 0.101318,
+        "spectator_polarization": 0.101318,
+        "mean_8triad_survival": 0.72998,
+        "mean_hamming_error": 2.6609,
+        "meta_lambda_divergence": 0.065571,
+        "syndrome_reset_fidelity": 0.90625,
+        "active_feedforward_trigger_rate": 0.741699,
+        "simplex": {
+          "E": 0.729907,
+          "B": 0.065564,
+          "C": 0.204429,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 190,
+          "total_gates": 1721,
+          "circuit_depth": 135,
+          "compile_ms": 21.28
+        }
+      },
+      "xy4_dd_mcm": {
+        "exact_24q_spectator_fidelity": 0.092529,
+        "spectator_polarization": 0.092529,
+        "mean_8triad_survival": 0.721161,
+        "mean_hamming_error": 2.7522,
+        "meta_lambda_divergence": 0.076962,
+        "syndrome_reset_fidelity": 0.898926,
+        "active_feedforward_trigger_rate": 0.732666,
+        "simplex": {
+          "E": 0.721089,
+          "B": 0.076955,
+          "C": 0.201857,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 190,
+          "total_gates": 2681,
+          "circuit_depth": 155,
+          "compile_ms": 32.79
+        }
+      },
+      "chiral_xy4t_mcm": {
+        "exact_24q_spectator_fidelity": 0.075195,
+        "spectator_polarization": 0.075195,
+        "mean_8triad_survival": 0.702759,
+        "mean_hamming_error": 3.0361,
+        "meta_lambda_divergence": 0.095648,
+        "syndrome_reset_fidelity": 0.912109,
+        "active_feedforward_trigger_rate": 0.739014,
+        "simplex": {
+          "E": 0.702689,
+          "B": 0.095639,
+          "C": 0.201573,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 190,
+          "total_gates": 2873,
+          "circuit_depth": 161,
+          "compile_ms": 33.09
+        }
+      }
+    },
+    "cycles_3": {
+      "raw_mcm": {
+        "exact_24q_spectator_fidelity": 0.013184,
+        "spectator_polarization": 0.013184,
+        "mean_8triad_survival": 0.584991,
+        "mean_hamming_error": 4.4011,
+        "meta_lambda_divergence": 0.172735,
+        "syndrome_reset_fidelity": 0.889404,
+        "active_feedforward_trigger_rate": 0.85791,
+        "simplex": {
+          "E": 0.584933,
+          "B": 0.172718,
+          "C": 0.242249,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 285,
+          "total_gates": 2568,
+          "circuit_depth": 202,
+          "compile_ms": 26.25
+        }
+      },
+      "xy4_dd_mcm": {
+        "exact_24q_spectator_fidelity": 0.01709,
+        "spectator_polarization": 0.01709,
+        "mean_8triad_survival": 0.594269,
+        "mean_hamming_error": 4.2681,
+        "meta_lambda_divergence": 0.14328,
+        "syndrome_reset_fidelity": 0.886719,
+        "active_feedforward_trigger_rate": 0.868164,
+        "simplex": {
+          "E": 0.594209,
+          "B": 0.143265,
+          "C": 0.262425,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 285,
+          "total_gates": 4008,
+          "circuit_depth": 232,
+          "compile_ms": 40.28
+        }
+      },
+      "chiral_xy4t_mcm": {
+        "exact_24q_spectator_fidelity": 0.013916,
+        "spectator_polarization": 0.013916,
+        "mean_8triad_survival": 0.571106,
+        "mean_hamming_error": 4.6438,
+        "meta_lambda_divergence": 0.134544,
+        "syndrome_reset_fidelity": 0.884521,
+        "active_feedforward_trigger_rate": 0.866455,
+        "simplex": {
+          "E": 0.571049,
+          "B": 0.134531,
+          "C": 0.29432,
+          "O": 0.0001,
+          "conservation_sum": 1.0
+        },
+        "compiler": {
+          "two_qubit_gates": 285,
+          "total_gates": 4296,
+          "circuit_depth": 241,
+          "compile_ms": 50.78
+        }
+      }
+    }
+  }
+}
