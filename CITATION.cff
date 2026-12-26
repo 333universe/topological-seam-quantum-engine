@@ -4,7 +4,7 @@ title: "3+1 Topological Seam & Quantum Stabilization Engine"
 version: "0.5.0"
 date-released: 2026-12-26
 license: MIT
-repository-code: "https://github.com"
+repository-code: "https://github.com/333universe/topological-seam-quantum-engine"
 abstract: "A unified neuro-topological discovery engine and model-free Qiskit transpiler pass and T1/T2 coherence stabilizer using 3-qubit triad partitioning and Triple Attractor echo sequences."
 keywords:
   - qiskit
