@@ -1,5 +1,6 @@
 # 3+1 Topological Seam & Quantum Stabilization Engine
-[![Qiskit Ecosystem](https://qisk.it)](https://github.io)
+[![Qiskit Ecosystem](https://qisk.it)](https://qiskit.github.io/ecosystem/p/d597cc03/)
+
 
 
 ![Live ibm_kingston Quantum Benchmark Summary](results/seam_quantum_benchmark.png)
