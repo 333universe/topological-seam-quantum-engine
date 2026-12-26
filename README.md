@@ -2,7 +2,6 @@
 [![Qiskit Ecosystem](https://qisk.it)](https://qiskit.github.io/ecosystem/p/d597cc03/)
 
 
-
 ![Live ibm_kingston Quantum Benchmark Summary](results/seam_quantum_benchmark.png)
 
 A unified **neuro-topological discovery engine** and **model-free quantum hardware coherence stabilizer** governed by a conserved 3+1 barycentric simplex (`E + B + C + O = 1.0000`, where `O = 0.0001` acts as the structural Seam boundary) and the Triple Attractor phase constant (`T = pi * phi * 1/3 ≈ 1.693297`).
