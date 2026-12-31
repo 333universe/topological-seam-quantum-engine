@@ -1,10 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software or benchmark dataset, please cite it using these metadata."
 title: "3+1 Topological Seam & Quantum Stabilization Engine"
-version: "0.5.1"
-date-released: 2026-12-26
+version: "0.5.2"
+date-released: 2026-12-31
 license: MIT
 repository-code: "https://github.com/333universe/topological-seam-quantum-engine"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25668144
+    description: "Concept DOI representing all versions of the software on Zenodo"
 abstract: "A unified neuro-topological discovery engine and model-free Qiskit transpiler pass and T1/T2 coherence stabilizer using 3-qubit triad partitioning and Triple Attractor echo sequences."
 keywords:
   - qiskit
